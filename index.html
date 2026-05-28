@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Manual de Bolso sobre IA para Pequenas Empresas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column; /* Alterado para organizar o conteúdo e a barra inferior */
+            align-items: center;
+            justify-content: space-between; /* Garante que a barra fique sempre embaixo */
+            background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(6, 16, 30, 0.88);
+            z-index: 1;
+        }
+
+        .hero {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            padding: 60px 20px 20px 20px;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #ffffff, #29ffb2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 36px; }
+        }
+
+        .subtitle {
+            font-size: 19px;
+            color: #b0c4de;
+            max-width: 700px;
+            margin: 0 auto 40px auto;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .btn {
+            padding: 18px 50px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 800;
+            cursor: pointer;
+            background: #29ffb2;
+            color: #071735;
+            box-shadow: 0 10px 25px rgba(41, 255, 178, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(41, 255, 178, 0.5);
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 60px;
+            text-align: left;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.04);
+            padding: 30px;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(41, 255, 178, 0.4);
+        }
+
+        .card-icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #29ffb2;
+        }
+
+        .card p {
+            font-size: 15px;
+            color: #cdffd8;
+            line-height: 1.6;
+        }
+
+        /* --- NOVA BARRA ANIMADA DE IAs (FOOTER CARROSSEL) --- */
+        .ia-ticker-container {
+            width: 100%;
+            background: rgba(4, 12, 24, 0.85);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 20px 0;
+            position: relative;
+            z-index: 2;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Máscaras de esmaecimento nas laterais para efeito suave */
+        .ia-ticker-container::before, .ia-ticker-container::after {
+            content: "";
+            height: 100%;
+            width: 150px;
+            position: absolute;
+            top: 0;
+            z-index: 3;
+            pointer-events: none;
+        }
+        .ia-ticker-container::before {
+            left: 0;
+            background: linear-gradient(to right, rgba(6, 16, 30, 1), rgba(6, 16, 30, 0));
+        }
+        .ia-ticker-container::after {
+            right: 0;
+            background: linear-gradient(to left, rgba(6, 16, 30, 1), rgba(6, 16, 30, 0));
+        }
+
+        .ia-ticker-wrapper {
+            display: flex;
+            width: max-content;
+            animation: rolarIAs 25s linear infinite;
+        }
+
+        /* Pausa a animação quando o usuário passa o mouse por cima */
+        .ia-ticker-wrapper:hover {
+            animation-play-state: paused;
+        }
+
+        .ia-brand-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 40px;
+            color: #b0c4de;
+            font-weight: 600;
+            font-size: 16px;
+            white-space: nowrap;
+        }
+
+        .ia-brand-item span {
+            font-size: 22px;
+        }
+
+        /* Animação CSS para o loop infinito */
+        @keyframes rolarIAs {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+    </style>
+</head>
+<body>
+
+<section class="hero">
+    <div class="container">
+        <h1>Manual de Bolso sobre IA</h1>
+        <p class="subtitle">
+            Descubra como a Inteligência Artificial pode ajudar sua pequena empresa a economizar tempo, automatizar tarefas diárias e aumentar os lucros de forma simples.
+        </p>
+        
+        <button class="btn" onclick="abrirGuia()">
+            Acessar o Guia Gratuito com Ferramentas
+        </button>
+
+        <div class="cards">
+            <div class="card">
+                <span class="card-icon">💬</span>
+                <h3>Atendimento Automatizado</h3>
+                <p>Configure respostas automáticas para dúvidas frequentes e atenda seus clientes 24 horas por dia, sem precisar contratar mais pessoas.</p>
+            </div>
+
+            <div class="card">
+                <span class="card-icon">🚀</span>
+                <h3>Marketing e Vendas</h3>
+                <p>Crie ideias de postagens, textos persuasivos para anúncios e imagens profissionais para suas redes sociais em minutos.</p>
+            </div>
+
+            <div class="card">
+                <span class="card-icon">📊</span>
+                <h3>Decisões Inteligentes</h3>
+                <p>Análise o histórico de vendas para prever o estoque ideal, entender o comportamento do cliente e evitar dinheiro parado.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="ia-ticker-container">
+    <div class="ia-ticker-wrapper">
+        <div class="ia-brand-item"><span>🤖</span> ChatGPT</div>
+        <div class="ia-brand-item"><span>🧠</span> Claude AI</div>
+        <div class="ia-brand-item"><span>🎨</span> Midjourney</div>
+        <div class="ia-brand-item"><span>⚡</span> Zapier</div>
+        <div class="ia-brand-item"><span>📊</span> Microsoft Copilot</div>
+        <div class="ia-brand-item"><span>🖌️</span> Canva Magic</div>
+        <div class="ia-brand-item"><span>💬</span> ManyChat</div>
+        <div class="ia-brand-item"><span>🌐</span> DeepL</div>
+        
+        <div class="ia-brand-item"><span>🤖</span> ChatGPT</div>
+        <div class="ia-brand-item"><span>🧠</span> Claude AI</div>
+        <div class="ia-brand-item"><span>🎨</span> Midjourney</div>
+        <div class="ia-brand-item"><span>⚡</span> Zapier</div>
+        <div class="ia-brand-item"><span>📊</span> Microsoft Copilot</div>
+        <div class="ia-brand-item"><span>🖌️</span> Canva Magic</div>
+        <div class="ia-brand-item"><span>💬</span> ManyChat</div>
+        <div class="ia-brand-item"><span>🌐</span> DeepL</div>
+    </div>
+</div>
+
+<script>
+function abrirGuia() {
+    const novaAba = window.open("", "_blank");
+    novaAba.document.write(`
+        <!DOCTYPE html>
+        <html lang="pt-BR">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>Guia Prático: IA para Pequenos Negócios</title>
+            <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+            <style>
+                body {
+                    margin: 0;
+                    font-family: 'Inter', sans-serif;
+                    background-image: url('https://images.unsplash.com/photo-1677442136019-21780ecad995');
+                    background-size: cover;
+                    background-position: center;
+                    background-attachment: fixed;
+                    color: white;
+                }
+                .overlay {
+                    background: rgba(6, 16, 30, 0.94);
+                    min-height: 100vh;
+                    padding: 40px 20px;
+                }
+                .container {
+                    max-width: 1100px;
+                    margin: auto;
+                }
+                
+                .header-area {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    margin-bottom: 30px;
+                }
+
+                h1 {
+                    font-size: 36px;
+                    font-weight: 800;
+                    text-align: center;
+                    margin-bottom: 10px;
+                    color: #ffffff;
+                }
+                .intro-text {
+                    font-size: 16px;
+                    line-height: 1.6;
+                    color: #b0c4de;
+                    text-align: center;
+                    margin-bottom: 20px;
+                    max-width: 800px;
+                }
+
+                .btn-apps {
+                    background: linear-gradient(90deg, #29ffb2, #00f0ff);
+                    color: #071735;
+                    border: none;
+                    padding: 14px 28px;
+                    border-radius: 30px;
+                    font-size: 15px;
+                    font-weight: 800;
+                    cursor: pointer;
+                    box-shadow: 0 4px 15px rgba(41, 255, 178, 0.2);
+                    transition: all 0.3s ease;
+                    margin-bottom: 10px;
+                }
+                .btn-apps:hover {
+                    transform: translateY(-2px);
+                    box-shadow: 0 6px 20px rgba(41, 255, 178, 0.4);
+                }
+                
+                .wrapper {
+                    display: flex;
+                    gap: 30px;
+                    margin-top: 10px;
+                }
+                
+                .menu-abas {
+                    flex: 1;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 10px;
+                    min-width: 280px;
+                }
+                
+                .aba-btn {
+                    background: rgba(255, 255, 255, 0.04);
+                    border: 1px solid rgba(255, 255, 255, 0.08);
+                    padding: 15px 20px;
+                    text-align: left;
+                    color: #b0c4de;
+                    font-size: 15px;
+                    font-weight: 600;
+                    border-radius: 12px;
+                    cursor: pointer;
+                    transition: all 0.2s ease;
+                }
+                
+                .aba-btn:hover {
+                    background: rgba(255, 255, 255, 0.1);
+                    color: #ffffff;
+                    border-color: #29ffb2;
+                }
+                
+                .aba-btn.active {
+                    background: #29ffb2;
+                    color: #071735;
+                    border-color: #29ffb2;
+                    box-shadow: 0 4px 15px rgba(41, 255, 178, 0.3);
+                }
+                
+                .conteudo-abas {
+                    flex: 2.5;
+                    background: rgba(255, 255, 255, 0.02);
+                    border: 1px solid rgba(255, 255, 255, 0.06);
+                    padding: 40px;
+                    border-radius: 16px;
+                    backdrop-filter: blur(10px);
+                }
+                
+                .conteudo-item {
+                    display: none;
+                    animation: fadeIn 0.4s ease forwards;
+                }
+                
+                .conteudo-item.active {
+                    display: block;
+                }
+                
+                @keyframes fadeIn {
+                    from { opacity: 0; transform: translateX(10px); }
+                    to { opacity: 1; transform: translateX(0); }
+                }
+                
+                h2 {
+                    color: #29ffb2;
+                    margin-top: 0;
+                    font-size: 26px;
+                    font-weight: 800;
+                    margin-bottom: 20px;
+                }
+                
+                p {
+                    line-height: 1.8;
+                    font-size: 16px;
+                    color: #e2e8f0;
+                    margin-bottom: 20px;
+                }
+                
+                ul {
+                    margin-bottom: 25px;
+                    padding-left: 20px;
+                }
+                
+                li {
+                    font-size: 16px;
+                    line-height: 1.8;
+                    color: #e2e8f0;
+                    margin-bottom: 12px;
+                }
+                
+                strong {
+                    color: #ffffff;
+                }
+                
+                .ia-box {
+                    background: rgba(41, 255, 178, 0.07);
+                    border-left: 4px solid #29ffb2;
+                    padding: 20px;
+                    border-radius: 4px 12px 12px 4px;
+                    margin-top: 25px;
+                }
+                
+                .ia-box h4 {
+                    margin: 0 0 10px 0;
+                    color: #29ffb2;
+                    font-size: 16px;
+                    text-transform: uppercase;
+                    letter-spacing: 1px;
+                }
+                
+                .ia-box p {
+                    margin-bottom: 0;
+                    font-size: 15px;
+                    color: #cdffd8;
+                }
+
+                .modal {
+                    display: none;
+                    position: fixed;
+                    top: 0; left: 0;
+                    width: 100%; height: 100%;
+                    background: rgba(4, 10, 20, 0.95);
+                    z-index: 1000;
+                    justify-content: center;
+                    align-items: center;
+                    padding: 20px;
+                }
+                .modal-content {
+                    background: #0b1a30;
+                    border: 1px solid rgba(255,255,255,0.1);
+                    max-width: 800px;
+                    width: 100%;
+                    max-height: 85vh;
+                    overflow-y: auto;
+                    border-radius: 20px;
+                    padding: 35px;
+                    position: relative;
+                    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+                }
+                .close-btn {
+                    position: absolute;
+                    top: 20px; right: 20px;
+                    background: rgba(255,255,255,0.05);
+                    border: none; color: white;
+                    font-size: 20px; font-weight: bold;
+                    width: 40px; height: 40px;
+                    border-radius: 50%; cursor: pointer;
+                    display: flex; align-items: center; justify-content: center;
+                }
+                .close-btn:hover { background: #ff4a4a; }
+                
+                .modal-title {
+                    color: #29ffb2;
+                    font-size: 28px;
+                    margin-bottom: 25px;
+                    font-weight: 800;
+                    border-bottom: 1px solid rgba(255,255,255,0.1);
+                    padding-bottom: 10px;
+                }
+                .app-category {
+                    margin-bottom: 25px;
+                }
+                .app-category h3 {
+                    color: #00f0ff;
+                    font-size: 18px;
+                    margin-bottom: 12px;
+                }
+                .app-item {
+                    background: rgba(255,255,255,0.02);
+                    padding: 15px;
+                    border-radius: 10px;
+                    margin-bottom: 10px;
+                    border: 1px solid rgba(255,255,255,0.05);
+                }
+                .app-item a {
+                    color: #29ffb2;
+                    text-decoration: none;
+                    font-weight: bold;
+                }
+                .app-item a:hover { text-decoration: underline; }
+
+                @media (max-width: 900px) {
+                    .wrapper { flex-direction: column; }
+                    .menu-abas { min-width: 100%; }
+                }
+            </style>
+        </head>
+        <body>
+            <div class="overlay">
+                <div class="container">
+                    <div class="header-area">
+                        <h1>Como a IA transforma pequenas empresas</h1>
+                        <p class="intro-text">
+                            A Inteligência Artificial deixou de ser uma exclusividade de grandes corporações. Hoje, ela funciona como um "braço direito" para reduzir custos, automatizar processos e expandir o seu negócio de forma rápida.
+                        </p>
+                        <button class="btn-apps" onclick="abrirModal()">🛠️ Ver Lista de Sites e Apps de IA</button>
+                    </div>
+                    
+                    <div class="wrapper">
+                        <div class="menu-abas">
+                            <button class="aba-btn active" onclick="mudarAba(this, 'aba1')">1. Automatização de Tarefas</button>
+                            <button class="aba-btn" onclick="mudarAba(this, 'aba2')">2. Atendimento ao Cliente</button>
+                            <button class="aba-btn" onclick="mudarAba(this, 'aba3')">3. Marketing e Conteúdo</button>
+                            <button class="aba-btn" onclick="mudarAba(this, 'aba4')">4. Gestão e Previsão</button>
+                            <button class="aba-btn" onclick="mudarAba(this, 'aba5')">5. Vendas Personalizadas</button>
+                            <button class="aba-btn" onclick="mudarAba(this, 'aba6')">6. Recursos Humanos (RH)</button>
+                            <button class="aba-btn" onclick="mudarAba(this, 'aba7')">7. Precificação Inteligente</button>
+                            <button class="aba-btn" onclick="mudarAba(this, 'aba8')">8. Tradução e Mercado</button>
+                            <button class="aba-btn" onclick="mudarAba(this, 'aba9')">9. Análise de Contratos</button>
+                            <button class="aba-btn" onclick="mudarAba(this, 'aba10')">10. Brainstorming e Ideias</button>
+                        </div>
+                        
+                        <div class="conteudo-abas">
+                            <div id="aba1" class="conteudo-item active">
+                                <h2>1. Automatização de Tarefas Repetitivas</h2>
+                                <p>O tempo é o recurso mais escasso para um pequeno empreendedor. A IA pode assumir tarefas burocráticas e rotinas mecânicas que travam o dia a dia, liberando você e sua equipe para focar puramente em estratégias de crescimento e relacionamento.</p>
+                                <ul>
+                                    <li><strong>Emissão de notas e boletos:</strong> Sistemas integrados inteligentes organizam as contas a pagar e automatizam réguas de cobrança amigáveis.</li>
+                                    <li><strong>Triagem de e-mails e agendamentos:</strong> Assistentes automatizados limpam caixas de entrada organizando mensagens por prioridade e gerenciam calendários sem conflito de horários.</li>
+                                </ul>
+                                <div class="ia-box">
+                                    <h4>Exemplo Prático de IA e Como Ajuda:</h4>
+                                    <p><strong>Zapier / Make (com IA):</strong> Conectam suas planilhas, e-mails e sistemas de pagamento. Quando uma venda acontece, a IA lê os dados, preenche o sistema, emite o recibo e envia um e-mail de agradecimento personalizado sem que ninguém precise digitar uma linha.</p>
+                                </div>
+                            </div>
+                            
+                            <div id="aba2" class="conteudo-item">
+                                <h2>2. Atendimento ao Cliente 24/7</h2>
+                                <p>Perder uma mensagem por demora no suporte significa perder vendas diretas para a concorrência. Manter equipes de prontidão de madrugada ou nos fins de semana é financeiramente inviável para pequenas marcas. A IA resolve isso de forma imediata.</p>
+                                <ul>
+                                    <li><strong>Respostas instantâneas:</strong> Resolução em segundos de dúvidas sobre tabelas de preços, políticas de frete, horários de funcionamento e links de pagamento.</li>
+                                    <li><strong>Encaminhamento qualificado:</strong> Se a dúvida for complexa, a IA recolhe nome, telefone e o motivo do contato e entrega o caso mastigado para o atendimento humano finalizar.</li>
+                                </ul>
+                                <div class="ia-box">
+                                    <h4>Exemplo Prático de IA e Como Ajuda:</h4>
+                                    <p><strong>ManyChat ou Chatbots baseados em GPT:</strong> Atendentes virtuais configurados para o seu WhatsApp ou Instagram. Eles conversam de forma idêntica a um humano, consultam seu catálogo e realizam pré-vendas completas a qualquer hora da noite.</p>
+                                </div>
+                            </div>
+                            
+                            <div id="aba3" class="conteudo-item">
+                                <h2>3. Marketing e Criação de Conteúdo</h2>
+                                <p>Pequenos negócios não dispõem de verba para contratar grandes agências de publicidade estruturadas. Ferramentas de IA generativa atuam como redatores, designers e estrategistas de tráfego particulares sem cobrar salários altos por isso.</p>
+                                <ul>
+                                    <li><strong>Produção de texto acelerada:</strong> Criação de legendas cativantes para redes sociais, disparos de e-mail marketing estruturados e artigos de blog que atraem clientes organicamente.</li>
+                                    <li><strong>Design profissional:</strong> Geração de artes visuais, banners digitais atraentes e tratamento rápido de fotos de produtos em segundos.</li>
+                                    <li><strong>Anúncios otimizados:</strong> Algoritmos inteligentes distribuem orçamentos pequenos no Instagram e Google direto para os perfis com maior chance real de compra.</li>
+                                </ul>
+                                <div class="ia-box">
+                                    <h4>Exemplo Prático de IA e Como Ajuda:</h4>
+                                    <p><strong>ChatGPT / Canva Magic Design:</strong> Geram layouts completos e textos promocionais persuasivos apenas digitando comandos simples como: "Gere 3 ideias de posts de vendas para uma loja de roupas locais".</p>
+                                </div>
+                            </div>
+                            
+                            <div id="aba4" class="conteudo-item">
+                                <h2>4. Gestão Financeira e Previsão de Vendas</h2>
+                                <p>Erros na gestão de caixa ou compra errada de mercadorias quebram pequenas empresas rapidamente. A inteligência preditiva lê tabelas do passado para prever cenários futuros antes que os problemas financeiros batam à porta.</p>
+                                <ul>
+                                    <li><strong>Previsão exata de estoque:</strong> Indica as quantidades corretas de compras de suprimentos cruzando históricos de vendas com períodos sazonais do ano, evitando dinheiro travado nas prateleiras.</li>
+                                    <li><strong>Monitoramento de fluxo de caixa:</strong> Alertas preventivos apontando possíveis períodos de baixa liquidez baseando-se no comportamento médio de atraso dos clientes habituais.</li>
+                                </ul>
+                                <div class="ia-box">
+                                    <h4>Exemplo Prático de IA e Como Ajuda:</h4>
+                                    <p><strong>Softwares de ERP modernos (como Conta Azul ou Bling com IA):</strong> Analisam dados históricos internos de faturamento e exibem gráficos automáticos indicando exatamente quais produtos terão picos de saída nos próximos 30 dias.</p>
+                                </div>
+                            </div>
+                            
+                            <div id="aba5" class="conteudo-item">
+                                <h2>5. Vendas Personalizadas (CRM Inteligente)</h2>
+                                <p>Entender a fundo os padrões de consumo de quem compra de você maximiza as taxas de fidelização. A IA analisa o banco de dados da empresa para criar ofertas direcionadas a públicos hipersegmentados de forma inteligente.</p>
+                                <ul>
+                                    <li><strong>Recomendação inteligente:</strong> Mecanismos em e-commerce que mostram produtos complementares baseados no carrinho atual do cliente, elevando consideravelmente o ticket médio da compra.</li>
+                                    <li><strong>Alertas de inatividade:</strong> O sistema aponta automaticamente clientes antigos que pararam de comprar e sugere abordagens de resgate com descontos específicos.</li>
+                                </ul>
+                                <div class="ia-box">
+                                    <h4>Exemplo Prático de IA e Como Ajuda:</h4>
+                                    <p><strong>Salesforce Starter / RD Station:</strong> Centralizam cadastros e utilizam IA para segmentar quem comprou há mais de 3 meses, disparando um cupom específico para reativar aquele consumidor no momento ideal.</p>
+                                </div>
+                            </div>
+                            
+                            <div id="aba6" class="conteudo-item">
+                                <h2>6. Recursos Humanos (RH) e Contratação</h2>
+                                <p>Recrutar profissionais sem uma estrutura sólida de RH gasta semanas preciosas de trabalho do proprietário. Softwares dotados de IA agilizam a seleção de talentos filtrando perfis ideais instantaneamente.</p>
+                                <ul>
+                                    <li><strong>Triagem de currículos:</strong> Varredura de centenas de arquivos de candidatos em segundos para destacar currículos alinhados aos requisitos técnicos da vaga.</li>
+                                    <li><strong>Criação de anúncios e manuais:</strong> Redação imediata de termos de contratação atraentes para postagem em plataformas como LinkedIn e guias de integração de novos membros.</li>
+                                </ul>
+                                <div class="ia-box">
+                                    <h4>Exemplo Prático de IA e Como Ajuda:</h4>
+                                    <p><strong>Gupy / LinkedIn Recruiter:</strong> Utilizam algoritmos inteligentes para classificar os candidatos por nota de compatibilidade, permitindo que você entreviste apenas os 5 profissionais mais preparados.</p>
+                                </div>
+                            </div>
+                            
+                            <div id="aba7" class="conteudo-item">
+                                <h2>7. Precificação Inteligente</h2>
+                                <p>Definir valores baixos destrói o lucro; definir valores altos afasta o público. A IA rastreia movimentos externos de mercado para sugerir preços ideais, mantendo sua empresa competitiva e lucrativa.</p>
+                                <ul>
+                                    <li><strong>Monitoramento automatizado:</strong> Varreduras contínuas nos preços praticados digitalmente pelas marcas concorrentes da sua região.</li>
+                                    <li><strong>Preços dinâmicos balanceados:</strong> Sugestões de reajustes imediatos baseados em variações súbitas de oferta, demandas sazonais ou flutuações de custos de matéria-prima.</li>
+                                </ul>
+                                <div class="ia-box">
+                                    <h4>Exemplo Prático de IA e Como Ajuda:</h4>
+                                    <p><strong>Membres / Sistemas de Precificação Inteligente:</strong> Ajustam automaticamente os preços de vitrines virtuais ou fretes de acordo com o volume de visitas e o estoque restante, maximizando a margem de ganho em tempo real.</p>
+                                </div>
+                            </div>
+                            
+                            <div id="aba8" class="conteudo-item">
+                                <h2>8. Tradução e Expansão de Mercado</h2>
+                                <p>A IA rompeu totalmente as fronteiras geográficas tradicionais para negócios ambiciosos. Pequenos prestadores de serviços ou comércios podem atender mercados internacionais sem dominar novos idiomas fluentemente.</p>
+                                <ul>
+                                    <li><strong>Traduções localizadas impecáveis:</strong> Versões de e-mails comerciais, propostas formais e manuais técnicos de alta fidelidade cultural, sem termos robóticos visíveis.</li>
+                                    <li><strong>Atendimento global:</strong> Chatbots nativos capazes de conversar perfeitamente em dezenas de línguas nativas com possíveis importadores.</li>
+                                </ul>
+                                <div class="ia-box">
+                                    <h4>Exemplo Prático de IA e Como Ajuda:</h4>
+                                    <p><strong>DeepL:</strong> Um tradutor baseado em redes neurais muito superior aos tradicionais. Ele adapta termos técnicos e gírias corporativas, garantindo que suas propostas internacionais pareçam escritas por nativos daquele país.</p>
+                                </div>
+                            </div>
+                            
+                            <div id="aba9" class="conteudo-item">
+                                <h2>9. Análise de Contratos e Documentos Legais</h2>
+                                <p>Pequenas marcas assinam parcerias, locações e contratos com fornecedores rotineiramente, mas raramente contam com assessorias jurídicas fixas para analisar riscos contratuais exaustivos.</p>
+                                <ul>
+                                    <li><strong>Auditorias rápidas em PDFs:</strong> Leitura de páginas contratuais longas para apontar em segundos armadilhas textuais, multas abusivas ocultas ou cláusulas de rescisão prejudiciais.</li>
+                                    <li><strong>Criação de minutas padrão:</strong> Elaboração veloz de termos padrão de prestação de serviços baseados nas conformidades legais vigentes.</li>
+                                </ul>
+                                <div class="ia-box">
+                                    <h4>Exemplo Prático de IA e Como Ajuda:</h4>
+                                    <p><strong>Claude (da Anthropic) ou JusNavigandi IA:</strong> Você anexa o PDF de um contrato e comanda: "Destaque obrigações de multa e pontos de risco para mim". Em instantes a IA resume os pontos críticos que exigem sua atenção antes da assinatura.</p>
+                                </div>
+                            </div>
+                            
+                            <div id="aba10" class="conteudo-item">
+                                <h2>10. Desenvolvimento de Ideias e Brainstorming</h2>
+                                <p>Empreender de forma solitária gera bloqueios criativos constantes. A IA serve como um conselheiro de negócios altamente instruído, disponível instantaneamente para debater estratégias comerciais inovadoras.</p>
+                                <ul>
+                                    <li><strong>Diversificação de produtos:</strong> Geração de ideias de complementos de portfólio de vendas adequados ao seu nicho operacional atual.</li>
+                                    <li><strong>Solução ágil de processos:</strong> Modelagem de novas abordagens operacionais para destravar gargalos de produção descritos textualmente pelo proprietário.</li>
+                                </ul>
+                                <div class="ia-box">
+                                    <h4>Exemplo Prático de IA e Como Ajuda:</h4>
+                                    <p><strong>ChatGPT / Copilot:</strong> Atuam como parceiros de reunião virtuais. Você descreve a situação: "Tenho uma cafeteria e quero criar um evento de sábado para atrair estudantes. Me dê 5 ideias criativas". O sistema entrega estratégias prontas imediatamente.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="appsModal" class="modal">
+                <div class="modal-content">
+                    <button class="close-btn" onclick="fecharModal()">×</button>
+                    <div class="modal-title">Guia de Aplicativos e Ferramentas de IA</div>
+                    
+                    <div class="app-category">
+                        <h3>💬 Inteligências de Texto e Estratégia</h3>
+                        <div class="app-item">
+                            <strong><a href="https://chatgpt.com" target="_blank">ChatGPT (OpenAI)</a>:</strong> Excelente para responder e-mails, criar scripts de venda, bolar ideias de posts e responder dúvidas gerais de negócios.
+                        </div>
+                        <div class="app-item">
+                            <strong><a href="https://claude.ai" target="_blank">Claude (Anthropic)</a>:</strong> Ótimo para analisar relatórios financeiros compridos, PDFs de contratos legais e resumir regras burocráticas complexas de forma simples.
+                        </div>
+                    </div>
+
+                    <div class="app-category">
+                        <h3>🚀 Criação de Conteúdo, Design e Imagens</h3>
+                        <div class="app-item">
+                            <strong><a href="https://www.canva.com" target="_blank">Canva Magic Design</a>:</strong> Cria templates de posts inteiros prontos e banners de promoção no Instagram bastando dar um comando em texto.
+                        </div>
+                        <div class="app-item">
+                            <strong><a href="https://www.midjourney.com" target="_blank">Midjourney</a> ou <a href="https://designer.microsoft.com" target="_blank">Bing Designer</a>:</strong> Geram imagens comerciais realistas e mockups de alta qualidade dos seus produtos para anúncios.
+                        </div>
+                    </div>
+
+                    <div class="app-category">
+                        <h3>🤖 Atendimento e Automação de WhatsApp</h3>
+                        <div class="app-item">
+                            <strong><a href="https://manychat.com" target="_blank">ManyChat</a>:</strong> Automatiza directs do Instagram e conversas do WhatsApp respondendo clientes instantaneamente e enviando links de compra.
+                        </div>
+                        <div class="app-item">
+                            <strong><a href="https://zapier.com" target="_blank">Zapier</a> / <a href="https://make.com" target="_blank">Make</a>:</strong> Conectam sistemas de pagamento e planilhas, fazendo com que dados sejam enviados e notas emitidas por IA sozinhas.
+                        </div>
+                    </div>
+
+                    <div class="app-category">
+                        <h3>🌍 Idiomas e Finanças</h3>
+                        <div class="app-item">
+                            <strong><a href="https://www.deepl.com" target="_blank">DeepL Tradutor</a>:</strong> Traduz contratos, sites e e-mails de fornecedores internacionais sem parecer uma tradução robotizada.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <script>
+                function mudarAba(botao, abaId) {
+                    const botoes = document.querySelectorAll('.aba-btn');
+                    const conteúdos = document.querySelectorAll('.conteudo-item');
+                    botoes.forEach(b => b.classList.remove('active'));
+                    conteúdos.forEach(c => c.classList.remove('active'));
+                    botao.classList.add('active');
+                    document.getElementById(abaId).classList.add('active');
+                }
+
+                function abrirModal() {
+                    document.getElementById('appsModal').style.display = 'flex';
+                }
+                function fecharModal() {
+                    document.getElementById('appsModal').style.display = 'none';
+                }
+                window.onclick = function(event) {
+                    const modal = document.getElementById('appsModal');
+                    if (event.target == modal) {
+                        modal.style.display = 'none';
+                    }
+                }
+            <\/script>
+        </body>
+        </html>
+    `);
+}
+</script>
+</body>
+</html>
